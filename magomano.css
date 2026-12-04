@@ -467,6 +467,10 @@ body {
     font-size: 25px;
 }
 .email-name{
+    width: 500px;
+    height: 40px;
+}
+.email-name1 {
     width: 370px;
     height: 40px;
 }
