@@ -1,1 +1,43 @@
+const forms = document.querySelectorAll(".track-form");
 
+forms.forEach((form) => {
+    // Automatically find all required fields, the bar, and status text INSIDE this specific form
+    const requiredFields = form.querySelectorAll("[required]");
+    const bar = form.querySelector(".bar");
+    const statusText = form.querySelector(".form-status");
+    const textarea = form.querySelector("textarea");
+
+    form.addEventListener("input", () => {
+        const missing = [];
+
+        // Check every required field in this form (works for 3, 5, or 20 fields)
+        requiredFields.forEach((field) => {
+            if (field.value.trim() === "") {
+                // Grab the name from data-label (or fallback to 'Field')
+                missing.push(field.dataset.label || "Field");
+            }
+        });
+
+        // Calculate completion percentage dynamically
+        const totalFields = requiredFields.length;
+        const completedCount = totalFields - missing.length;
+        const progressPercent = (completedCount / totalFields) * 100;
+
+        bar.style.height = "10px";
+        bar.style.width = progressPercent + "%";
+        bar.style.backgroundColor = completedCount === totalFields ? "green" : "orange";
+
+        // Build the status message
+        let message = missing.length > 0 
+            ? `Still needed (${missing.length}): ${missing.join(", ")}` 
+            : "All required fields complete!";
+
+        // If this form has a textarea with a maxlength, include remaining characters
+        if (textarea && textarea.maxLength > 0) {
+            const remaining = textarea.maxLength - textarea.value.length;
+            message += ` | ${remaining} characters left`;
+        }
+
+        statusText.textContent = message;
+    });
+});
