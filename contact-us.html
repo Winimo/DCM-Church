@@ -72,8 +72,8 @@
             <div class="write-form">
             <h2>Write to us</h2>
             <h3>We'd like to hear from you</h3>
-            <form action="">
-                <fieldset class="fieldset">
+            <form action="" class="track-form">
+                <fieldset class="prayer-fieldset">
                 <label for="First Name" class="first-name1">First Name:</label><br>
                 <input required type="text" id="first name" class="first-name" placeholder="First Name"/><br>
                 <label for="Last Name" class="last-name1">Last Name:</label><br>
@@ -91,8 +91,12 @@
                 <input type="text" id="subject" class="subject" placeholder="Subject"/><br>
                 <label for="Message" class="message1"><span class="email">*</span>Message:</label><br>
                 <textarea required id="message" class="message" name="message" cols="50" rows="10"></textarea><br>
-                </fieldset>
+                <p class="form-status">5 fields remaining</p>
+                <div class="strength">
+                    <div class="bar" id="bar"></div>
+                </div>
                 <button class="submit-btn" type="submit">Submit</button>
+                </fieldset>
             </form>
             </div>
             <iframe
@@ -133,6 +137,7 @@
         <a href="./family.html" target="_self">Family Life</a><br>
         </div>
         </nav>
+        <script src="index.js"></script>
     </body>
     <footer class="footer"><p>&#169 2026 Deliverance Church International Magomano | Designed by WINIMO</p></footer>
 </html>

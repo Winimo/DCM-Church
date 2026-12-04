@@ -50,7 +50,7 @@
         </div>
         <div class="prayer request-form">
             <h2 class="prayer1">Crisis Counselling Form</h2>
-            <form action="">
+            <form action="" class="track-form">
             <fieldset class="prayer-fieldset">
                 <label for="First Name" class="prayer-name">Name:</label><br>
                 <input required type="text" id="first name" placeholder="Name" class="prayer-name1"/><br>
@@ -66,6 +66,10 @@
                 <label for="Message" class="prayer-message">Your Crisis Counselling Request:</label><br>
                 <textarea required id="message" name="message" cols="60" rows="20" class="prayer-message1"></textarea><br>
                 <button type="submit" class="prayer-button">Submit</button>
+                <p class="form-status">3 fields remaining</p>
+                <div class="strength">
+                    <div class="bar" id="bar"></div>
+                </div>
             </fieldset>
             </form>
         </div>
@@ -97,6 +101,7 @@
         <a href="./family.html" target="_self">Family Life</a><br>
         </div>
         </nav>
+        <script src="index.js"></script>
     </body>
     <footer class="footer"><p>&#169 2026 Deliverance Church International Magomano  | Designed by WINIMO</p></footer>
 </html>

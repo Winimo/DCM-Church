@@ -29,7 +29,7 @@ forms.forEach((form) => {
 
         // Build the status message
         let message = missing.length > 0 
-            ? `Still needed (${missing.length}): ${missing.join(", ")}` 
+            ? `Still needed (${missing.length})` 
             : "All required fields complete!";
 
         // If this form has a textarea with a maxlength, include remaining characters
