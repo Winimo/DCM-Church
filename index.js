@@ -45,6 +45,7 @@ forms.forEach((form) => {
  forms.forEach(function(form) {
 const emailInput = document.getElementById('email');
 const errorMsg = document.getElementById('errorMsg');
+const submitBtn = form.querySelector('.prayer-button');
 
   // Simple, reliable pattern: text + @ + text + . + 2 or more letters
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -57,11 +58,14 @@ if (!emailPattern.test(emailValue)) {
       errorMsg.textContent = 'Please enter a valid email address.';
     } else {
       errorMsg.textContent = ''; // Clear any previous errors
-      alert('Valid email! Form is submitting.');
+      // Disable the button so users can't double-submit
+      submitBtn.disabled = true;
+      
+      // Inject the spinner icon + loading text
+      submitBtn.innerHTML = '<span class="spinner"></span> Submitting...';
     }
 })
 });
-
 
 const carouselContainer = document.querySelector('.home-ministry');
 const totalMinistries = carouselContainer.querySelectorAll('.home-ministry div').length;
