@@ -50,11 +50,11 @@
         </div>
         <div class="prayer request-form">
             <h2 class="prayer1">Pastoral Care Request Form</h2>
-            <form action="" class="track-form">
+            <form action="" class="track-form" novalidate>
             <fieldset class="prayer-fieldset">
                 <label for="First Name" class="prayer-name">Name:</label><br>
                 <input required type="text" id="first name" placeholder="Name" class="prayer-name1"/><br>
-                <label for="Email" class="email-name1"><span class="email">*</span>Email Address:</label><br>
+                <label for="email" class="email-name1"><span class="email">*</span>Email Address:</label><br>
                 <input 
                 required type="email" 
                 id="email" 
@@ -69,6 +69,7 @@
                 <div class="strength">
                     <div class="bar" id="bar"></div>
                 </div>
+                <span id="errorMsg"></span>
                 <button type="submit" class="prayer-button" id="submit">Submit</button>
             </fieldset>
             </form>

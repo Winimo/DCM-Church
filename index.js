@@ -42,6 +42,27 @@ forms.forEach((form) => {
     });
 });
 
+ forms.forEach(function(form) {
+const emailInput = document.getElementById('email');
+const errorMsg = document.getElementById('errorMsg');
+
+  // Simple, reliable pattern: text + @ + text + . + 2 or more letters
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+form.addEventListener('submit', function(event) {
+const emailValue = emailInput.value.trim();
+
+if (!emailPattern.test(emailValue)) {
+    event.preventDefault(); // Stops the form from submitting
+      errorMsg.textContent = 'Please enter a valid email address.';
+    } else {
+      errorMsg.textContent = ''; // Clear any previous errors
+      alert('Valid email! Form is submitting.');
+    }
+})
+});
+
+
 const carouselContainer = document.querySelector('.home-ministry');
 const totalMinistries = carouselContainer.querySelectorAll('.home-ministry div').length;
 let currentMinistryIndex = 0;
@@ -52,3 +73,6 @@ const updateCarousel = () => {
 };
 
 setInterval(updateCarousel, 1000);
+
+
+  
