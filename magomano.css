@@ -146,8 +146,7 @@ body {
     margin-top: 100px;
     position: relative;
     width: 100%;
-    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    
 }
 .home-ministry0::-webkit-scrollbar {
     display: none;
@@ -163,12 +162,6 @@ body {
     padding: 0 20px 10px;
     width: max-content;
     min-width: max-content;
-    animation: carousel-rotate 30s linear infinite;
-}
-
-@keyframes carousel-rotate {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
 }
 .image-home-ministry{
     height: 200px;

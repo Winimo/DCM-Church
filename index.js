@@ -43,12 +43,12 @@ forms.forEach((form) => {
 });
 
 const carouselContainer = document.querySelector('.home-ministry');
-const totalMinistries = carouselContainer.querySelectorAll('.home-ministry img + h3 a').length;
+const totalMinistries = carouselContainer.querySelectorAll('.home-ministry div').length;
 let currentMinistryIndex = 0;
 
 const updateCarousel = () => {
   currentMinistryIndex = (currentMinistryIndex + 1) % totalMinistries;
-  carouselContainer.style.transform = `translateX(-${currentMinistryIndex * 60}px)`;
+  carouselContainer.style.transform = `translateX(-${currentMinistryIndex * 200}px)`;
 };
 
-setInterval(updateCarousel, 2000);
+setInterval(updateCarousel, 1000);
