@@ -41,3 +41,14 @@ forms.forEach((form) => {
         statusText.textContent = message;
     });
 });
+
+const carouselContainer = document.querySelector('.home-ministry');
+const totalMinistries = carouselContainer.querySelectorAll('.home-ministry img + h3 a').length;
+let currentMinistryIndex = 0;
+
+const updateCarousel = () => {
+  currentMinistryIndex = (currentMinistryIndex + 1) % totalMinistries;
+  carouselContainer.style.transform = `translateX(-${currentMinistryIndex * 60}px)`;
+};
+
+setInterval(updateCarousel, 2000);
