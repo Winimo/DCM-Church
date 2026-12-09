@@ -1,81 +1,95 @@
 const forms = document.querySelectorAll(".track-form");
-
-forms.forEach((form) => {
-    // Automatically find all required fields, the bar, and status text INSIDE this specific form
-    const requiredFields = form.querySelectorAll("[required]");
-    const bar = form.querySelector(".bar");
-    const statusText = form.querySelector(".form-status");
-    const textarea = form.querySelector("textarea");
-
-    form.addEventListener("input", () => {
-        const missing = [];
-
-        // Check every required field in this form (works for 3, 5, or 20 fields)
-        requiredFields.forEach((field) => {
-            if (field.value.trim() === "") {
-                // Grab the name from data-label (or fallback to 'Field')
-                missing.push(field.dataset.label || "Field");
-            }
-        });
-
-        // Calculate completion percentage dynamically
-        const totalFields = requiredFields.length;
-        const completedCount = totalFields - missing.length;
-        const progressPercent = (completedCount / totalFields) * 100;
-
-        bar.style.height = "10px";
-        bar.style.width = progressPercent + "%";
-        bar.style.backgroundColor = completedCount === totalFields ? "green" : "orange";
-
-        // Build the status message
-        let message = missing.length > 0 
-            ? `Still needed (${missing.length})` 
-            : "All required fields complete!";
-
-        // If this form has a textarea with a maxlength, include remaining characters
-        if (textarea && textarea.maxLength > 0) {
-            const remaining = textarea.maxLength - textarea.value.length;
-            message += ` | ${remaining} characters left`;
-        }
-
-        statusText.textContent = message;
-    });
-});
-
- forms.forEach(function(form) {
-const emailInput = document.getElementById('email');
-const errorMsg = document.getElementById('errorMsg');
-const submitBtn = form.querySelector('.prayer-button');
-
-  // Simple, reliable pattern: text + @ + text + . + 2 or more letters
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-form.addEventListener('submit', function(event) {
-const emailValue = emailInput.value.trim();
+forms.forEach(function(form) {
+  const standardFields = form.querySelectorAll('input[required]:not([type="checkbox"]):not([type="radio"]), textarea[required], select[required]');
+  const choiceGroups = form.querySelectorAll('.checkbox-group[data-required="true"]');
+  
+  const emailInput = form.querySelector('input[type="email"]');
+  const statusText = form.querySelector('.form-status');
+  const progressBar = form.querySelector('.bar');
+  const errorMsg = form.querySelector('.error-msg'); // Make sure your HTML uses class="error-msg"
+  const submitBtn = form.querySelector('button[type="submit"]');
 
-if (!emailPattern.test(emailValue)) {
-    event.preventDefault(); // Stops the form from submitting
-      errorMsg.textContent = 'Please enter a valid email address.';
-    } else {
-      errorMsg.textContent = ''; // Clear any previous errors
-      // Disable the button so users can't double-submit
-      submitBtn.disabled = true;
-      
-      // Inject the spinner icon + loading text
-      submitBtn.innerHTML = '<span class="spinner"></span> Submitting...';
-    }
-})
-});
-const checkBoxes = document.querySelectorAll('input[type="checkbox"]');
-checkBoxes.forEach((box) => {
-    box.addEventListener('change', () => {
-      if (box.checked) {
-        checkBoxes.forEach((other) => {
-          if (other !== box) other.checked = false;
-        });
+  function updateFormProgress() {
+    let completedCount = 0;
+
+    // 1. Count filled text, email, date, and textarea inputs
+    standardFields.forEach(function(field) {
+      if (field.value.trim() !== '') {
+        completedCount++;
       }
     });
+
+    // 2. Count choice groups with at least 1 checkbox or radio checked
+    choiceGroups.forEach(function(group) {
+      const checkedInput = group.querySelector('input:checked');
+      if (checkedInput !== null) {
+        completedCount++;
+      }
+    });
+
+    const totalQuestions = standardFields.length + choiceGroups.length;
+    const remaining = totalQuestions - completedCount;
+
+    if (statusText) {
+      statusText.textContent = `${remaining} fields remaining`;
+
+    }
+    if (progressBar && totalQuestions > 0) {
+      const percentage = (completedCount / totalQuestions) * 100;
+      progressBar.style.width = `${percentage}%`;
+      if (percentage < 30) {
+    progressBar.style.backgroundColor = '#e74c3c'; // Red (0% - 29%)
+  } else if (percentage < 70) {
+    progressBar.style.backgroundColor = '#f39c12'; // Orange (30% - 69%)
+  } else if (percentage < 100) {
+    progressBar.style.backgroundColor = '#3498db'; // Blue (70% - 99%)
+  } else {
+    progressBar.style.backgroundColor = '#2ecc71'; // Green (100% complete)
+  }
+    }
+  }
+
+  // Update progress on typing or clicking checkboxes/radios
+  form.addEventListener('input', updateFormProgress);
+  form.addEventListener('change', updateFormProgress);
+  updateFormProgress(); // Run immediately on page load
+
+  // Validate everything on Submit
+  form.addEventListener('submit', function(event) {
+    let isValid = true;
+    let message = '';
+
+    // Check email format
+    if (emailInput && !emailPattern.test(emailInput.value.trim())) {
+      isValid = false;
+      message = 'Please enter a valid email address.';
+    }
+
+    // Check if any of the 5 checkbox/radio groups are unanswered
+    choiceGroups.forEach(function(group) {
+      if (group.querySelector('input:checked') === null) {
+        isValid = false;
+        if (!message) {
+          message = 'Please select an option for all Yes/No and multiple-choice questions.';
+        }
+      }
+    });
+
+    if (!isValid) {
+      event.preventDefault();
+      if (errorMsg) errorMsg.textContent = message;
+    } else {
+      if (errorMsg) errorMsg.textContent = '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner"></span> Submitting...';
+      }
+    }
   });
+});
+
 
 const carouselContainer = document.querySelector('.home-ministry');
 const totalMinistries = carouselContainer.querySelectorAll('.home-ministry div').length;
@@ -87,6 +101,3 @@ const updateCarousel = () => {
 };
 
 setInterval(updateCarousel, 1000);
-
-
-  
