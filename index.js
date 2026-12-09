@@ -66,6 +66,16 @@ if (!emailPattern.test(emailValue)) {
     }
 })
 });
+const checkBoxes = document.querySelectorAll('input[type="checkbox"]');
+checkBoxes.forEach((box) => {
+    box.addEventListener('change', () => {
+      if (box.checked) {
+        checkBoxes.forEach((other) => {
+          if (other !== box) other.checked = false;
+        });
+      }
+    });
+  });
 
 const carouselContainer = document.querySelector('.home-ministry');
 const totalMinistries = carouselContainer.querySelectorAll('.home-ministry div').length;
