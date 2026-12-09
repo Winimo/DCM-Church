@@ -554,7 +554,7 @@ body {
 }
 .prayer-name{
     font-size: 30px;
-    margin: 0 0 4px;
+    margin: 0 0 0 4px;
     line-height: 1.2;
 }
 .prayer-name1,
@@ -608,7 +608,6 @@ body {
   vertical-align: middle;
   margin-right: 8px;
 }
-
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -677,11 +676,18 @@ body {
     flex-direction: row;
 }
 .precheck{
-    font-size: 20px;
+    font-size: 25px;
+    margin-top: 10px;
 }
 .premessage{
     width: 1255px;
     height: 250px;
+}
+.checkbox{
+    width: 24px;
+    height: 20px;
+    accent-color: #007bff; /* Optional: changes the checked background color */
+    cursor: pointer;
 }
 .pillars{
     color: white;
