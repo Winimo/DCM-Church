@@ -8,7 +8,7 @@ forms.forEach(function(form) {
   const emailInput = form.querySelector('input[type="email"]');
   const statusText = form.querySelector('.form-status');
   const progressBar = form.querySelector('.bar');
-  const errorMsg = form.querySelector('.error-msg'); // Make sure your HTML uses class="error-msg"
+  const errorMsg = form.querySelector('.error-msg'); // Make sure the HTML uses class="error-msg"
   const submitBtn = form.querySelector('button[type="submit"]');
 
   function updateFormProgress() {
@@ -21,7 +21,7 @@ forms.forEach(function(form) {
       }
     });
 
-    // 2. Count choice groups with at least 1 checkbox or radio checked
+    // 2. Count choice groups with at least 1 checkbox checked
     choiceGroups.forEach(function(group) {
       const checkedInput = group.querySelector('input:checked');
       if (checkedInput !== null) {
@@ -67,7 +67,7 @@ forms.forEach(function(form) {
       message = 'Please enter a valid email address.';
     }
 
-    // Check if any of the 5 checkbox/radio groups are unanswered
+    // Check if any of the 5 checkbox groups are unanswered
     choiceGroups.forEach(function(group) {
       if (group.querySelector('input:checked') === null) {
         isValid = false;
