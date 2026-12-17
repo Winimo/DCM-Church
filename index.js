@@ -92,12 +92,16 @@ forms.forEach(function(form) {
 
 
 const carouselContainer = document.querySelector('.home-ministry');
-const totalMinistries = carouselContainer.querySelectorAll('.home-ministry div').length;
-let currentMinistryIndex = 0;
+if (carouselContainer) {
+  const totalMinistries = carouselContainer.querySelectorAll('.home-ministry div').length;
+  const mobileCarousel = window.matchMedia('(max-width: 768px)');
+  let currentMinistryIndex = 0;
 
-const updateCarousel = () => {
-  currentMinistryIndex = (currentMinistryIndex + 1) % totalMinistries;
-  carouselContainer.style.transform = `translateX(-${currentMinistryIndex * 200}px)`;
-};
+  const updateCarousel = () => {
+    currentMinistryIndex = (currentMinistryIndex + 1) % totalMinistries;
+    const slideWidth = mobileCarousel.matches ? 320 : 200;
+    carouselContainer.style.transform = `translateX(-${currentMinistryIndex * slideWidth}px)`;
+  };
 
-setInterval(updateCarousel, 1000);
+  setInterval(updateCarousel, 800);
+}
