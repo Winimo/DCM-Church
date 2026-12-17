@@ -859,8 +859,9 @@ body {
         padding: 10px 12px;
     }
     
+
     .header{
-        background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('istockphoto-879917312-612x612 copy.webp');
+        background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/Firefly.webp');
         background-position: center;
         background-size: cover; 
         background-repeat: no-repeat;
@@ -903,7 +904,12 @@ body {
         padding: 4px 6px;
     }
 
-    .welcome,
+    .welcome{
+        font-size: clamp(1rem, 6vw, 3rem);
+        padding: 80px 20px 40px;
+        margin-top: 10px;
+    }
+
     .about-us,
     .ministry,
     .giving,
@@ -1074,6 +1080,19 @@ body {
     .form {
         padding: 20px;
     }
+    .pillars1,
+    .Esthers1,
+    .overcomers1,
+    .child1,
+    .hos1,
+    .usher1,
+    .praise1,
+    .media1{
+        padding: 10px;
+        font-size: 20px
+    }
+    /*-- fixed the font sizes of the above but not yet saved on github */
+    /* dont forget the readme in chrome */
 }
 
 .footer{
