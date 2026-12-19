@@ -72,7 +72,10 @@
             <div class="write-form">
             <h2>Write to us</h2>
             <h3>We'd like to hear from you</h3>
-            <form action="" class="track-form">
+            <form class="track-form"
+            data-endpoint="https://formspree.io/f/maejdznq" 
+            data-greeting="Hello, I would like to hear from you."
+            >
                 <fieldset class="prayer-fieldset">
                 <label for="first name" class="first-name1">First Name:</label><br>
                 <input required type="text" id="first name" class="first-name" placeholder="First Name"/><br>
@@ -91,13 +94,20 @@
                 <input required type="text" id="subject" class="subject" placeholder="Subject"/><br>
                 <label for="message" class="message1"><span class="email">*</span>Message:</label><br>
                 <textarea required id="message" class="message" name="message" cols="50" rows="10"></textarea><br>
-                <p class="form-status">5 fields remaining</p>
+                <select class="departmentSelect" name="Department" required>
+                    <option value="">Who would you like to contact?</option>
+                    <option value="254722266934" data-dept="Dave">Reverend David Ndichu</option>
+                    <option value="254725178339" data-dept="Eunice">Reverend Eunice Ndichu</option>
+                    <option value="254700423084" data-dept="Winnie">Winnie</option>
+                </select>
+                <p class="form-status">6 fields remaining</p>
                 <div class="strength">
                     <div class="bar" id="bar"></div>
                 </div>
-                <span id="errorMsg"></span>
-                <button class="submit-btn" type="submit">Submit</button>
+                <span class="errorMsg"></span>
+                <button type="submit" class="prayer-button">Submit & Chat on WhatsApp</button>
                 <span class="spinner"></span>
+                <p class="formStatus" style="margin-top: 10px; font-weight: bold; font-size: 20px;"></p>
                 </fieldset>
             </form>
             </div>

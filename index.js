@@ -6,8 +6,8 @@ forms.forEach(function(form) {
   const choiceGroups = form.querySelectorAll('.checkbox-group[data-required="true"]');
   
   const emailInput = form.querySelector('input[type="email"]');
-  const statusText = form.querySelector('.form-status');
-  const textStatus = document.getElementById("formStatus");
+  const progressText = form.querySelector('.form-status');
+  const submitStatus = form.querySelector('.submit-status');
   const progressBar = form.querySelector('.bar');
   const errorMsg = form.querySelector('.error-msg');
   const submitBtn = form.querySelector('button[type="submit"]');
@@ -15,57 +15,43 @@ forms.forEach(function(form) {
   function updateFormProgress() {
     let completedCount = 0;
 
-    // 1. Count filled text, email, date, and textarea inputs
-    standardFields.forEach(function(field) {
-      if (field.value.trim() !== '') {
-        completedCount++;
-      }
+    standardFields.forEach(field => {
+      if (field.value.trim() !== '') completedCount++;
     });
 
-    // 2. Count choice groups with at least 1 checkbox checked
-    choiceGroups.forEach(function(group) {
-      if (group.querySelector('input:checked') !== null) {
-        completedCount++;
-      }
+    choiceGroups.forEach(group => {
+      if (group.querySelector('input:checked') !== null) completedCount++;
     });
 
     const totalQuestions = standardFields.length + choiceGroups.length;
     const remaining = totalQuestions - completedCount;
 
-    if (statusText) {
-      statusText.textContent = `${remaining} fields remaining`;
+    if (progressText) {
+      progressText.textContent = `${remaining} fields remaining`;
     }
 
     if (progressBar && totalQuestions > 0) {
       const percentage = (completedCount / totalQuestions) * 100;
       progressBar.style.width = `${percentage}%`;
-
-      if (percentage < 30) {
-        progressBar.style.backgroundColor = '#e74c3c'; // Red (0% - 29%)
-      } else if (percentage < 70) {
-        progressBar.style.backgroundColor = '#f39c12'; // Orange (30% - 69%)
-      } else if (percentage < 100) {
-        progressBar.style.backgroundColor = '#3498db'; // Blue (70% - 99%)
-      } else {
-        progressBar.style.backgroundColor = '#2ecc71'; // Green (100% complete)
-      }
+      if (percentage < 30) progressBar.style.backgroundColor = '#e74c3c';
+      else if (percentage < 70) progressBar.style.backgroundColor = '#f39c12';
+      else if (percentage < 100) progressBar.style.backgroundColor = '#3498db';
+      else progressBar.style.backgroundColor = '#2ecc71';
     }
   }
 
-  // Update progress on typing or clicking checkboxes/radios
   form.addEventListener('input', updateFormProgress);
   form.addEventListener('change', updateFormProgress);
-  updateFormProgress(); // Run immediately on page load
+  updateFormProgress();
 
-  // Single async submit handler for Validation + Formspree + WhatsApp
   form.addEventListener('submit', async function(event) {
-    event.preventDefault(); // Always stop default reload so fetch & WhatsApp can run
+    event.preventDefault();
 
-    // 1. Honeypot spam check (optional if you added id="botcheck")
-    const botCheck = form.querySelector('#botcheck');
+    // 1. Honeypot check
+    const botCheck = form.querySelector('input[name="botcheck"]');
     if (botCheck && botCheck.checked) return;
 
-    // 2. Validate inputs
+    // 2. Validation
     let isValid = true;
     let validationMessage = '';
 
@@ -74,74 +60,80 @@ forms.forEach(function(form) {
       validationMessage = 'Please enter a valid email address.';
     }
 
-    choiceGroups.forEach(function(group) {
+    choiceGroups.forEach(group => {
       if (group.querySelector('input:checked') === null) {
         isValid = false;
         if (!validationMessage) {
-          validationMessage = 'Please select an option for all Yes/No and multiple-choice questions.';
+          validationMessage = 'Please select an option for all required questions.';
         }
       }
     });
 
     if (!isValid) {
       if (errorMsg) errorMsg.textContent = validationMessage;
-      return; // Stop here if validation fails
+      return;
     }
 
-    // 3. Passed validation: update UI
+    // 3. UI loading state
     if (errorMsg) errorMsg.textContent = '';
     const originalBtnHTML = submitBtn ? submitBtn.innerHTML : 'Submit';
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<span class="spinner"></span> Submitting...';
     }
-    if (textStatus) textStatus.textContent = "Sending inquiry...";
+    if (submitStatus) submitStatus.textContent = "Sending inquiry...";
 
-    // 4. Grab form values safely (using optional chaining in case a field isn't on every form)
-    const name = form.querySelector('#fullName')?.value.trim() || '';
-    const extraMessage = form.querySelector('#parentMessage')?.value.trim() || '';
+    // 4. Determine WhatsApp number & Department (from dropdown OR form data-whatsapp)
+    const deptSelect = form.querySelector('.dept-select');
+    let targetWhatsApp = form.getAttribute('data-whatsapp') || '';
+    let departmentName = '';
 
-    const deptSelect = form.querySelector('#departmentSelect');
-    const selectedWhatsApp = deptSelect ? deptSelect.value.replace(/\s+/g, '') : '';
-    const departmentName = deptSelect 
-      ? deptSelect.options[deptSelect.selectedIndex].getAttribute('data-dept') 
-      : 'General Office';
+    if (deptSelect && deptSelect.value) {
+      targetWhatsApp = deptSelect.value;
+      departmentName = deptSelect.options[deptSelect.selectedIndex].getAttribute('data-dept') || deptSelect.options[deptSelect.selectedIndex].text;
+    }
+    // Strip all spaces/dashes from the phone number
+    targetWhatsApp = targetWhatsApp.replace(/[\s\-+]/g, '');
 
-    // 5. Send data to Formspree in the background
+    // 5. Prepare FormData & automatically build WhatsApp message from all named fields
     const formData = new FormData(form);
-    if (deptSelect) {
+    if (departmentName) {
       formData.set("Department", departmentName);
     }
 
-    try {
-      // Replace YOUR_FORM_ID with your actual Formspree ID
-      await fetch("https://formspree.io/f/maejdznq", {
-        method: "POST",
-        body: formData,
-        headers: {
-          "Accept": "application/json"
-        }
-      });
+    const greeting = form.getAttribute('data-greeting') || "Hello, I submitted a form on your website.";
+    let whatsappLines = [greeting, ""];
 
-      if (textStatus) textStatus.textContent = "Email saved! Opening WhatsApp...";
-    } catch (error) {
-      if (textStatus) textStatus.textContent = "Opening WhatsApp...";
+    formData.forEach((value, key) => {
+      // Skip hidden bot fields or empty values
+      if (key !== "botcheck" && key !== "access_key" && value.toString().trim() !== "") {
+        whatsappLines.push(`*${key}:* ${value.toString().trim()}`);
+      }
+    });
+
+    // 6. Send to Formspree/Web3Forms endpoint specified on this form
+    const endpoint = form.getAttribute('data-endpoint');
+    if (endpoint) {
+      try {
+        await fetch(endpoint, {
+          method: "POST",
+          body: formData,
+          headers: { "Accept": "application/json" }
+        });
+        if (submitStatus) submitStatus.textContent = "Saved! Opening WhatsApp...";
+      } catch (error) {
+        if (submitStatus) submitStatus.textContent = "Opening WhatsApp...";
+      }
     }
 
-    // 6. Build and open WhatsApp URL (if a valid WhatsApp number is selected)
-    if (selectedWhatsApp && selectedWhatsApp !== "none") {
-      let message1 = `Hello (${departmentName}), I submitted an inquiry on the website.%0A%0A` +
-                     `*Name:* ${name}%0A`;
-
-      if (extraMessage) {
-        message1 += `%0A*Question:* ${extraMessage}`;
-      }
-
-      const whatsappURL = `https://wa.me/${selectedWhatsApp}?text=${message1}`;
+    // 7. Open WhatsApp if a valid number is present
+    if (targetWhatsApp && targetWhatsApp !== "none") {
+      const encodedMessage = whatsappLines.join("%0A");
+      const whatsappURL = `https://wa.me/${targetWhatsApp}?text=${encodedMessage}`;
       window.open(whatsappURL, "_blank");
     }
 
-    // 7. Reset form, progress bar, and button
+    // 8. Reset form
     form.reset();
     updateFormProgress();
     if (submitBtn) {
@@ -150,7 +142,6 @@ forms.forEach(function(form) {
     }
   });
 });
-
 
 
 const carouselContainer = document.querySelector('.home-ministry');

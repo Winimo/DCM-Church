@@ -591,7 +591,7 @@ body {
     background-color: fuchsia;
     color: #ffffff;
 }
-#errorMsg{
+.errorMsg{
     color: red;
     font-size: 20px;
     margin: 10px 0 20px 0;
@@ -844,7 +844,7 @@ body {
 .form3 a:hover{
     color: fuchsia;
 }
-#departmentSelect {
+.departmentSelect {
     font-size: 18px;
 }
 

@@ -50,14 +50,17 @@
         </div>
         <div class="prayer request-form">
             <h2 class="prayer1">Prayer Request Form</h2>
-            <form class="track-form">
+            <form class="track-form"
+            data-endpoint="https://formspree.io/f/maejdznq" 
+            data-greeting="Hello, I submitted a prayer request on the church website."
+            >
             <fieldset class="prayer-fieldset">
                 <input type="checkbox" name="botcheck" id="botcheck" style="position: absolute; left: -9999px;" tabindex="-1" autocomplete="off">
                 <label for="full name" class="prayer-name">Name:</label><br>
                 <input required type="text" id="fullName" placeholder="Name" class="prayer-name1" name="full name"/><br>
                 <label for="message" class="prayer-message">Your Prayer Request:</label><br>
                 <textarea required id="message" name="message" cols="60" rows="20" class="prayer-message1"></textarea><br>
-                <select id="departmentSelect" name="Department" required>
+                <select class="departmentSelect" name="Department" required>
                     <option value="">Who would you like to contact?</option>
                     <option value="254722266934" data-dept="Dave">Reverend David Ndichu</option>
                     <option value="254725178339" data-dept="Eunice">Reverend Eunice Ndichu</option>
@@ -67,10 +70,10 @@
                 <div class="strength">
                     <div class="bar" id="bar"></div>
                 </div>
-                <span id="errorMsg"></span>
+                <span class="errorMsg"></span>
                 <button type="submit" class="prayer-button">Submit & Chat on WhatsApp</button>
                 <span class="spinner"></span>
-                <p id="formStatus" style="margin-top: 10px; font-weight: bold; font-size: 20px;"></p>
+                <p class="formStatus" style="margin-top: 10px; font-weight: bold; font-size: 20px;"></p>
             </fieldset>
             </form>
         </div>

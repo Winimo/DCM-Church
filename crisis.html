@@ -51,7 +51,10 @@
         <div class="prayer request-form">
             <h2 class="prayer1">Crisis Counselling Form</h2>
             <form action="" class="track-form">
-            <fieldset class="prayer-fieldset">
+            <fieldset class="prayer-fieldset"
+            data-endpoint="https://formspree.io/f/maejdznq" 
+            data-greeting="Hello, I submitted a crisis request on the church website."
+            >
                 <label for="first name" class="prayer-name">Name:</label><br>
                 <input required type="text" id="first name" placeholder="Name" class="prayer-name1"/><br>
                 <label for="email" class="email-name1"><span class="email">*</span>Email Address:</label><br>
@@ -65,13 +68,20 @@
                 /><br>
                 <label for="message" class="prayer-message">Your Crisis Counselling Request:</label><br>
                 <textarea required id="message" name="message" cols="60" rows="20" class="prayer-message1"></textarea><br>
-                <p class="form-status">3 fields remaining</p>
+                <select class="departmentSelect" name="Department" required>
+                    <option value="">Who would you like to contact?</option>
+                    <option value="254722266934" data-dept="Dave">Reverend David Ndichu</option>
+                    <option value="254725178339" data-dept="Eunice">Reverend Eunice Ndichu</option>
+                    <option value="254700423084" data-dept="Winnie">Winnie</option>
+                </select>
+                <p class="form-status">4 fields remaining</p>
                 <div class="strength">
                     <div class="bar" id="bar"></div>
                 </div>
-                <span id="errorMsg"></span>
-                <button type="submit" class="prayer-button">Submit</button>
+                <span class="errorMsg"></span>
+                <button type="submit" class="prayer-button">Submit & Chat on WhatsApp</button>
                 <span class="spinner"></span>
+                <p class="formStatus" style="margin-top: 10px; font-weight: bold; font-size: 20px;"></p>
             </fieldset>
             </form>
         </div>
