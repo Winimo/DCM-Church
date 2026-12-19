@@ -137,7 +137,7 @@ forms.forEach(function(form) {
         message1 += `%0A*Question:* ${extraMessage}`;
       }
 
-      const whatsappURL = `https://wa.me{selectedWhatsApp}?text=${message1}`;
+      const whatsappURL = `https://wa.me/${selectedWhatsApp}?text=${message1}`;
       window.open(whatsappURL, "_blank");
     }
 
