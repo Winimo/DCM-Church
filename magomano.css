@@ -579,8 +579,8 @@ body {
     resize: vertical;
 }
 .prayer-button{
-    width: 100px;
-    height: 50px; 
+    width: 500px;
+    height: 100px; 
     display: block;
     margin: 0 auto;
     font-size: 25px;
@@ -843,6 +843,9 @@ body {
 }
 .form3 a:hover{
     color: fuchsia;
+}
+#departmentSelect {
+    font-size: 18px;
 }
 
 @media (max-width: 768px) {
