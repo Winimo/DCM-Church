@@ -102,7 +102,7 @@ forms.forEach(function(form) {
     const extraMessage = form.querySelector('#parentMessage')?.value.trim() || '';
 
     const deptSelect = form.querySelector('#departmentSelect');
-    const selectedWhatsApp = deptSelect ? deptSelect.value : '';
+    const selectedWhatsApp = deptSelect ? deptSelect.value.replace(/\s+/g, '') : '';
     const departmentName = deptSelect 
       ? deptSelect.options[deptSelect.selectedIndex].getAttribute('data-dept') 
       : 'General Office';
