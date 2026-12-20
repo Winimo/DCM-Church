@@ -56,7 +56,7 @@
             >
             <fieldset class="prayer-fieldset">
                 <label for="first name" class="prayer-name">Name:</label><br>
-                <input required type="text" id="first name" placeholder="Name" class="prayer-name1"/><br>
+                <input required type="text" id="first name" placeholder="Name" class="prayer-name1" name="Name"/><br>
                 <label for="email" class="email-name1"><span class="email">*</span>Email Address:</label><br>
                 <input 
                 required type="email" 
@@ -65,9 +65,10 @@
                 minlength="5"
                 maxlength="64"
                 class="email-name"
+                name="Email Address"
                 /><br>
                 <label for="message" class="prayer-message">Your Pastoral Care Request:</label><br>
-                <textarea required id="message" name="message" cols="60" rows="20" class="prayer-message1"></textarea><br>
+                <textarea required id="message" name="Message" cols="60" rows="20" class="prayer-message1"></textarea><br>
                 <select class="departmentSelect" name="Department" required>
                     <option value="">Who would you like to contact?</option>
                     <option value="254722266934" data-dept="Dave">Reverend David Ndichu</option>

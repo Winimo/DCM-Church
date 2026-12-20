@@ -84,7 +84,7 @@ forms.forEach(function(form) {
     if (submitStatus) submitStatus.textContent = "Sending inquiry...";
 
     // 4. Determine WhatsApp number & Department (from dropdown OR form data-whatsapp)
-    const deptSelect = form.querySelector('.dept-select');
+    const deptSelect = form.querySelector('#departmentSelect, .departmentSelect, .dept-select');
     let targetWhatsApp = form.getAttribute('data-whatsapp') || '';
     let departmentName = '';
 
@@ -126,19 +126,20 @@ forms.forEach(function(form) {
       }
     }
 
-    // 7. Open WhatsApp if a valid number is present
-    if (targetWhatsApp && targetWhatsApp !== "none") {
-      const encodedMessage = whatsappLines.join("%0A");
-      const whatsappURL = `https://wa.me/${targetWhatsApp}?text=${encodedMessage}`;
-      window.open(whatsappURL, "_blank");
-    }
-
-    // 8. Reset form
+    // 7. Reset form
     form.reset();
     updateFormProgress();
     if (submitBtn) {
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalBtnHTML;
+    }
+
+    // 8. Open WhatsApp if a valid number is present
+    if (targetWhatsApp && targetWhatsApp !== "none") {
+      const encodedMessage = encodeURIComponent(whatsappLines.join("\n"));
+      const whatsappURL = `https://wa.me/${targetWhatsApp}?text=${encodedMessage}`;
+      window.location.href = whatsappURL;
+      return;
     }
   });
 });
